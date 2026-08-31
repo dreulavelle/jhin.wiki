@@ -1,5 +1,3 @@
-# Rules Guide
-
 Rules let a profile say things no single pattern can: score an attribute *by*
 a value instead of at a flat rate, reject one release because of what else the
 search returned, cap how many near-duplicates survive, and fold in facts jhin
