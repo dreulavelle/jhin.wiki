@@ -1,1 +1,1 @@
-Welcome to the jhin wiki!
+Welcome to the Jhin wiki!
