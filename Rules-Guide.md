@@ -1,5 +1,3 @@
-# Rules Guide
-
 This page grew into the full set on the sidebar:
 
 - [Writing Rules](Writing-Rules) — start here

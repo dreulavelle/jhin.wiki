@@ -1,5 +1,3 @@
-# jhin
-
 jhin parses, ranks, filters and sorts torrent release names. It has zero
 runtime dependencies, and applications built on it can be tuned with **rules**
 — conditions written as configuration, in a small expression language this

@@ -1,5 +1,3 @@
-# Recipes
-
 Working rules for real situations. Every one of these compiles against the
 current release — copy it, rename it, adjust the numbers.
 

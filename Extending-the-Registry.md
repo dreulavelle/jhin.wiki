@@ -1,5 +1,3 @@
-# Extending the Registry
-
 The rule grammar is closed: no application adds syntax, ever. Everything an
 application needs is added to the **registry** instead — new attributes, new
 functions, new actions — and is then parsed, type-checked, suggested-on-typo

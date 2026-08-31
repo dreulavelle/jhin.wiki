@@ -1,5 +1,3 @@
-# Writing Rules
-
 A rule is one line of text: a name, an action, and a condition.
 
 ```

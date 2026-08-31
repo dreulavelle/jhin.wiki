@@ -1,5 +1,3 @@
-# Troubleshooting
-
 The rule engine is built to tell you what happened: compile errors carry the
 rule, line and column; skipped rules carry a reason; every rejection is
 recorded on the release it removed. This page maps the messages — and the

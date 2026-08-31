@@ -1,5 +1,3 @@
-# Go Integration
-
 How an application embeds jhin: parse and rank a batch, compile a rule set,
 attach it, and read the outcome. The [Extending the Registry](Extending-the-Registry)
 page covers adding your own attributes; this one is the lifecycle.

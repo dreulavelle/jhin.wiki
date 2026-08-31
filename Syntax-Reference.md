@@ -1,5 +1,3 @@
-# Syntax Reference
-
 The complete expression language: everything that can appear after `if` in a
 rule, and after `score` or `keep N per`. Nothing exists beyond this page —
 the grammar is deliberately closed, and applications extend the *vocabulary*

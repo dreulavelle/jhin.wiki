@@ -1,5 +1,3 @@
-# Attributes
-
 Every value a rule can read. The first two sections are what jhin itself
 supplies — readable in every application. The last section is the shape of
 what applications add on top.
