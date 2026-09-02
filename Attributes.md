@@ -38,7 +38,7 @@ text, `0`, `false`, or an empty list.
 | `hdr` | list of text | tags as written: `DV` `HDR` `HDR10+` `SDR` |
 | `dolbyVision` | yes/no | the name carries a DV tag, however spelled |
 | `hdrFallback` | yes/no | see below |
-| `upscaled` | yes/no | an AI-upscale marker |
+| `upscaled` | yes/no | an AI-upscale marker: `Upscaled`, `AI.Enhanced`. IMAX Enhanced is a certification and does not count |
 | `threeD` | yes/no | |
 
 `dolbyVision` and `hdrFallback` exist because the raw `hdr` list is awkward to
