@@ -33,9 +33,9 @@ text, `0`, `false`, or an empty list.
 |---|---|---|
 | `resolution` | text | `2160p` `1080p` `720p` `480p` (empty when unstated) |
 | `quality` | text | `BluRay` `BluRay REMUX` `WEB-DL` `WEBRip` `HDTV` `DVDRip` `CAM` |
-| `codec` | text | `hevc` `avc` `av1` `xvid` `mpeg` |
+| `codec` | text | `hevc` `avc` `av1` `vc1` `xvid` `mpeg` |
 | `bitDepth` | number | `10` for a 10bit release, `0` when unstated |
-| `hdr` | list of text | tags as written: `DV` `HDR` `HDR10+` `SDR` |
+| `hdr` | list of text | tags as written: `DV` `HDR` `HDR10+` `HLG` `SDR` |
 | `dolbyVision` | yes/no | the name carries a DV tag, however spelled |
 | `hdrFallback` | yes/no | see below |
 | `upscaled` | yes/no | an AI-upscale marker: `Upscaled`, `AI.Enhanced`. IMAX Enhanced is a certification and does not count |
@@ -55,11 +55,13 @@ DV without fallback: reject if dolbyVision and not hdrFallback
 
 | Attribute | Type | Example values |
 |---|---|---|
-| `audio` | list of text | `Atmos` `TrueHD` `Dolby Digital Plus` `Dolby Digital` `DTS Lossy` `FLAC` `AAC` `MP3` |
-| `channels` | list of text | `7.1` `5.1` `2.0` |
-| `languages` | list of text | ISO codes: `en` `de` `fr` `hu` `ko` `ja` … |
-| `dubbed` | yes/no | **dual audio parses as `dubbed`** — there is no separate dual-audio attribute |
+| `audio` | list of text | `Atmos` `TrueHD` `DTS:X` `DTS Lossless` `Dolby Digital Plus` `Dolby Digital` `DTS-ES` `DTS Lossy` `FLAC` `AAC` `MP3` |
+| `channels` | list of text | `7.1` `6.1` `5.1` `2.0` |
+| `languages` | list of text | ISO codes: `en` `de` `fr` `hu` `ko` `ja` … Latino audio is `es-419`, Castilian is `es` |
+| `dubbed` | yes/no | a dub marker in the name |
+| `dualAudio` | yes/no | two or more audio tracks: an explicit `Dual Audio`/`Multi-Audio` marker, or a dubbed release naming 2+ languages |
 | `subbed` | yes/no | subtitle marker in the name |
+| `subtitles` | list of text | the languages named as subtitle evidence: `ENGSUB`, `Sub Eng Esp Tur`, `[Subs.EN]`. Usually a subset of `languages`, but a subtitle-only language lands here alone |
 | `hardcoded` | yes/no | burned-in subtitles |
 | `commentary` | yes/no | |
 
@@ -84,7 +86,7 @@ DV without fallback: reject if dolbyVision and not hdrFallback
 | `container` / `extension` | text | `mkv` `mp4` |
 | `region` | text | disc region code: `R5` |
 | `country` | text | |
-| `site` | text | a leading `www.…` tag |
+| `site` | text | a tracker or site tag. It has to be delimited — in brackets or at one end of the name — so a title word before a `.tv`/`.co` is not mistaken for one |
 | `date` | text | `2024-04-13` — dated releases such as PPV events |
 | `size` | text | `8.5GB` as written in the name; use `num(…)` carefully, or prefer an application-supplied size |
 | `bitrate` | text | as written |
@@ -120,24 +122,27 @@ release is.
 
 The vocabulary is **closed and compile-checked**: a value outside this list
 is refused when the rule is saved, with a suggestion —
-`traits never holds "remuxx" (did you mean "remux"?)`. All 66:
+`traits never holds "remuxx" (did you mean "remux"?)`. All 72:
 
 | Group | Traits |
 |---|---|
 | Disc and rip sources | `bluray` `remux` `bdrip` `brrip` `uhdrip` `dvd` `dvdrip` `r5` `vhs` `vhsrip` |
 | Web sources | `web` `webdl` `webrip` `webdlrip` `webmux` |
 | Broadcast sources | `hdtv` `pdtv` `satrip` `tvrip` `ppvrip` `hdrip` |
-| In-cinema sources | `cam` `telesync` `telecine` `screener` |
-| Codecs | `av1` `avc` `hevc` `mpeg` `xvid` |
-| Dynamic range and depth | `dolby_vision` `hdr` `hdr10plus` `sdr` `10bit` |
-| Audio formats | `aac` `atmos` `clean_audio` `dolby_digital` `dolby_digital_plus` `dts_lossless` `dts_lossy` `flac` `mp3` `opus` `pcm` `truehd` |
+| In-cinema sources | `cam` `telesync` `telecine` `screener` `workprint` |
+| Codecs | `av1` `avc` `hevc` `mpeg` `vc1` `xvid` |
+| Dynamic range and depth | `dolby_vision` `hdr` `hdr10plus` `hlg` `sdr` `10bit` |
+| Audio formats | `aac` `atmos` `clean_audio` `dolby_digital` `dolby_digital_plus` `dts_es` `dts_lossless` `dts_lossy` `dts_x` `flac` `mp3` `opus` `pcm` `truehd` |
 | Channels | `mono` `stereo` `surround` |
-| Everything else | `3d` `converted` `documentary` `dubbed` `edition` `hardcoded` `network` `proper` `repack` `retail` `scene` `site` `size` `subbed` `uncensored` `upscaled` |
+| Everything else | `3d` `converted` `documentary` `dualaudio` `dubbed` `edition` `hardcoded` `network` `proper` `repack` `retail` `scene` `site` `size` `subbed` `uncensored` `upscaled` |
 
 Notes:
 
-- `dubbed` covers dual-audio releases — write `"dubbed" in traits` (or the
-  `dubbed` flag), never `dual_audio`.
+- `dubbed` and `dualaudio` are different questions. `dubbed` is "this
+  carries a dub"; `dualaudio` is "this carries two or more audio tracks", so
+  it does not fire on a plain single-track dub. Note the trait is
+  `dualaudio` while the field is `dualAudio` — `dual_audio` is neither, and
+  the compiler says so with the right spelling.
 - The source traits are one-per-release in practice (`webdl` *or* `webrip`),
   so `"webdl" in traits and not "webrip" in traits` distinguishes a
   direct-from-service file from a captured stream.

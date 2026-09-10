@@ -14,7 +14,7 @@ Check what a real title parses to:
 
 ```console
 $ jhin parse --no-normalize "Frieren.S01E12.1080p.BluRay.10bit.Dual.Audio.x265-GRP"
-{"bit_depth":"10bit","codec":"hevc","dubbed":true, … }
+{"bit_depth":"10bit","codec":"hevc","dual_audio":true,"dubbed":true, … }
 ```
 
 Fixes: use [`traits`](Attributes#traits--the-rankers-own-detection) (already
@@ -37,8 +37,11 @@ runs only unscoped rules.
 **It's `[off]`.** It happens. Note that a disabled rule also makes every
 `matched("…")` reference to it false.
 
-**Dual audio.** There is no `dual_audio` — dual-audio releases parse as
-`dubbed`. (Writing it anyway is a compile error that says exactly this.)
+**Dual audio, and how it is spelled.** The trait is `dualaudio` and the
+field is `dualAudio`; `dual_audio` is neither, and writing it is a compile
+error that names the right spelling. `dubbed` is a different question — it
+is "this carries a dub", where `dualAudio` is "this carries two or more
+audio tracks", so a plain single-track dub sets `dubbed` alone.
 
 ## A rule shows up as skipped
 

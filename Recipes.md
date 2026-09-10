@@ -50,11 +50,14 @@ German audio: score 500 if "de" in languages
 For a hard requirement, make it a rejection the other way around:
 `reject if not ("de" in languages)`.
 
-7. **"Anime dual-audio first."** (dual audio parses as `dubbed`)
+7. **"Anime dual-audio first."**
 
 ```
-Dual audio [anime]: score 1200 if dubbed
+Dual audio [anime]: score 1200 if dualAudio
 ```
+
+`dualAudio` is two or more audio tracks, so this does not also reward a
+plain single-track dub the way `dubbed` would.
 
 8. **"Lossless audio or bust."**
 
