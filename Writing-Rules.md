@@ -186,12 +186,35 @@ An application can feed rules more than the release name says: indexer data
 (size, age, grab counts), probe results, availability. Those attributes
 belong to **confidence tiers**, and a rule that reads a tier fails open:
 
-> **A rule that reads data this release does not have is skipped, not run.**
+> **A rule whose outcome turns on data this release does not have is
+> skipped, not run.**
 
 `probed.bitDepth >= 10` does not run against a release nobody probed —
 it is reported as skipped ("needs a probed file"), and the release is judged
 by the rules that *can* answer. Without this, one probe rule would wipe out
 every unprobed release by comparing missing values as zero.
+
+Only the outcome has to be in doubt. A read of missing data is *unknown*,
+and `and`/`or` settle it when the other side can:
+
+| Condition, on an unprobed 1080p release | Outcome |
+|---|---|
+| `resolution == "1080p" or probed.bitDepth == 10` | fires |
+| `resolution == "720p" or probed.bitDepth == 10` | skipped |
+| `resolution == "1080p" and probed.bitDepth == 10` | skipped |
+| `resolution == "720p" and probed.bitDepth == 10` | does not fire |
+| `not probed.dolbyVision` | skipped |
+
+So "reward this, or that as a fallback" is one rule:
+
+```
+Good enough: score 500 if "remux" in traits or probed.bitDepth == 10
+```
+
+pays out on the name alone for an unprobed remux, and is skipped only for a
+non-remux, where the probe would have decided. The same reading applies to
+a score expression, a `keep … per` grouping, a function bound to a tier and
+the inside of `exists`/`count`/`none`.
 
 The practical consequence: a rule over probe data can reward probed releases
 or remove probed releases, but can never demote everything else by omission.

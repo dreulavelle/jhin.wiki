@@ -64,7 +64,9 @@ compile error with a "did you mean" suggestion.
 
 An absent value reads as its type's zero — empty text, `0`, `false`, an empty
 list — *except* when the whole attribute belongs to a confidence tier the
-release does not carry, in which case the rule is
+release does not carry. Such a read is *unknown*: `and` and `or` settle it
+when their other side decides the answer, and a rule whose outcome still
+turns on it is
 [skipped instead](Writing-Rules#rules-that-read-data-beyond-the-name).
 
 ## Operators
@@ -201,8 +203,10 @@ none(quality == "WEB-DL")
 The set is every release the profile's own filters let through, computed
 once before any rule fires — so rule order cannot matter, and a release the
 profile already rejected is never counted. Result-set questions cannot nest
-inside each other, and when *nothing* in the set carries the data the inner
-condition needs, the question is unanswerable and the rule is skipped.
+inside each other. A release whose inner answer turns on data it does not
+carry is not counted, and when *nothing* in the set can answer, the question
+is unanswerable and the rule is skipped — unless `and`/`or` settle it from
+the release's own side, as with any other unknown.
 
 ### Referring to another rule — `matched()`
 

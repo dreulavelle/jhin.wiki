@@ -38,10 +38,13 @@ reg.Tier("measured", "a probed file")
 The description is user-facing — it becomes the skip reason
 (`skipped: needs a probed file`), so write it as the noun the rule needs.
 
-Rules that read a tier are skipped for releases whose
-[`TierPresent`](Go-Integration#supplying-facts) says no. That contract —
-**a rule that cannot be answered never removes a release** — is enforced by
-the engine; your only job is answering `TierPresent` honestly.
+A read of a tier is unknown for releases whose
+[`TierPresent`](Go-Integration#supplying-facts) says no, and a rule is
+skipped exactly when that unknown could have changed its outcome —
+`resolution == "1080p" or probed.bitDepth == 10` still fires for an unprobed
+1080p release. That contract — **a rule that cannot be answered never removes
+a release** — is enforced by the engine; your only job is answering
+`TierPresent` honestly.
 
 The conventional names (`reported`, `community`, `measured`) are convention
 only. jhin hard-codes none of them.
@@ -127,6 +130,32 @@ Scopes are opaque strings jhin lowercases and compares — `[movie]`,
 `RankOptions.Kind`. There is nothing to register; just document the
 vocabulary your app passes.
 
+## Reporting the vocabulary
+
+The registry reports what it holds, so a rule editor's completions or a
+capabilities endpoint read the same vocabulary rules are checked against
+rather than a copy that drifts:
+
+```go
+reg.Fields()        // every attribute path, sorted
+reg.Lookup(path)    // one attribute's type, tier and value set
+reg.TierDetails()   // every tier with the description a skip report uses
+reg.Funcs()         // every callable name with its signature
+```
+
+`Funcs()` lists jhin's builtins as well as what you registered, each as a
+`FuncInfo` with its parameters, result, form and tier. The overloaded names
+come out once per shape: `count`, `any` and `none` are a *collection*
+predicate over `(list, bool)` and an *aggregate* question over `(bool)`;
+`all` is only the former, `exists` only the latter. A parameter of
+`rules.Any` (as in `len` and `string`) takes any value, and an untyped list
+takes a list of anything. `matched()` is not listed — it names a rule rather
+than calling one. Types marshal to JSON as their names, so the list
+serialises readably.
+
+Report `rules.SyntaxVersion` alongside: it tracks the language, not the
+release, and is the number a client should branch on.
+
 ## The guarantees you inherit
 
 These hold for every registry, and they are the reason to extend the
@@ -135,7 +164,7 @@ registry rather than post-process results:
 | Guarantee | Mechanism |
 |---|---|
 | A rule set that saved cannot fail later | All parsing, name resolution, typing, regex compilation and reference inlining happen in `Compile`. |
-| An inconclusive rule never removes a release | Missing tiers skip before evaluation; runtime errors (division by zero, a failing `Func`) skip during it. |
+| An inconclusive rule never removes a release | A read of a missing tier is unknown, and a rule acts only when its outcome does not turn on it; runtime errors (division by zero, a failing `Func`) skip the rule too. |
 | Rule order never matters | Result-set questions are computed once before any rule fires; references are copies; caps settle after sorting and count independently. |
 | Hostile input cannot hang or crash a save | Source ≤ 128 KB, ≤ 20,000 tokens, nesting ≤ 96, reference expansion budgeted to 20,000 nodes and charged as it grows, evaluation ≤ 100,000 steps. Fuzzed continuously. |
 | Scores cannot overflow | A payout clamps to ±2³⁰ and the total saturates there — exact arithmetic on every platform, 32-bit included. |

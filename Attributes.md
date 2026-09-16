@@ -178,8 +178,9 @@ and whether it exists at all for a given release:
 | `community` | An availability database. Possibly stale. |
 | `measured` | What a probe found in the actual file. Ground truth, but only for releases something has opened. |
 
-A rule that reads a tier this release carries nothing in is
+A rule whose outcome turns on a tier this release carries nothing in is
 **skipped, not run** — see
 [Writing Rules](Writing-Rules#rules-that-read-data-beyond-the-name). This is
 what makes it safe to write `probed.bitDepth >= 10` on a search where almost
-nothing has been probed.
+nothing has been probed, and what lets `"remux" in traits or
+probed.bitDepth == 10` still pay out for an unprobed remux.

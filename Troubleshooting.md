@@ -50,10 +50,10 @@ reported instead of being guessed at. The reasons:
 
 | Reason | Meaning |
 |---|---|
-| `needs a probed file` (or another tier's description) | The rule reads a [confidence tier](Attributes#confidence-tiers) this release carries nothing in. Not an error — the rule will fire for releases that have the data. |
-| `asks about the result set, and nothing in it could answer` | The rule uses `count`/`exists`/`none` over data no release in this set carries — e.g. a probe condition on a fresh search where nothing was probed. |
+| `needs a probed file` (or another tier's description) | The rule's outcome turns on a [confidence tier](Attributes#confidence-tiers) this release carries nothing in — in the condition, the score or the grouping. Not an error — the rule will fire for releases that have the data. If only one branch of an `or` needs the tier, the rule still fires when the other branch holds. |
+| `asks about the result set, and nothing in it could answer` | The rule uses `count`/`exists`/`none` over data no release in this set can answer — e.g. a probe condition on a fresh search where nothing was probed. |
 | `the score could not be worked out: …` | The score expression failed at runtime — usually a division by a value that turned out to be zero. |
-| `the grouping could not be worked out` | Same, for a `keep … per` grouping. |
+| `the grouping could not be worked out: …` | Same, for a `keep … per` grouping. |
 
 The rule of the house: **an inconclusive rule never removes a release.**
 Anything that cannot be evaluated skips; only a condition that affirmatively

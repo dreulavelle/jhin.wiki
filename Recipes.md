@@ -204,6 +204,16 @@ works only in apps that register `route`)
 Route UHD: route "uhd-box" if resolution == "2160p"
 ```
 
+27. **"Reward a remux — or a real 10-bit file, once something has probed it."**
+
+```
+Good enough: score 500 if "remux" in traits or probed.bitDepth == 10
+```
+
+Pays out on the name alone for an unprobed remux; a non-remux nobody has
+probed is skipped, because the probe would have decided it. One rule, not
+one per branch.
+
 ## Patterns worth stealing
 
 - **Guard against zero**: `year > 0 and year < 2016` — absent values read as
@@ -212,6 +222,9 @@ Route UHD: route "uhd-box" if resolution == "2160p"
   `lower(group) == "framestor"` — plain text comparison is case-sensitive.
 - **Named tiers over repeated lists**: any list you would paste twice belongs
   in a `define` rule, referenced with `matched()`.
+- **Fallbacks in one rule**: `A or probed.X` fires on `A` even when nothing
+  has probed the file, and is skipped only when `A` is false and the probe
+  would have mattered. Splitting it per branch is no longer needed.
 - **Reject conditionally with `exists`**: "X is bad" is usually "X is bad
   *when there is a better Y*" — say the second thing, and the rule stops
   costing you releases on thin results.

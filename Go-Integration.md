@@ -128,9 +128,9 @@ the baseline scoring uses, for a "why this score" view.
 
 `cmd/jhin` wires all of the above in a few hundred lines —
 `rank --rules <file>` is the whole lifecycle in one command, and
-`rules check` / `rules fields` / `rules fmt` are the editor-support surface
-(`check` compiles and reports what each rule does; `fields` lists the
-vocabulary; `fmt` canonicalizes). If you are building rule support into an
+`rules check` / `rules fields` / `rules funcs` / `rules fmt` are the
+editor-support surface (`check` compiles and reports what each rule does;
+`fields` and `funcs` list the vocabulary; `fmt` canonicalizes). If you are building rule support into an
 app, reading `cmd/jhin/rank_cmd.go` first is the fastest orientation.
 
 ## Versioning
@@ -142,4 +142,7 @@ app, reading `cmd/jhin/rank_cmd.go` first is the fastest orientation.
 - Set `Profile.SyntaxVersion = rules.SyntaxVersion` when writing a profile.
   A profile from a newer rule language is refused by `CompileRules` with an
   "upgrade jhin" error instead of misparsing.
+- To tell clients what a build understands, read it off the registry —
+  `Fields()`, `Funcs()`, `TierDetails()` — and report `rules.SyntaxVersion`
+  with it; see [Extending the Registry](Extending-the-Registry#reporting-the-vocabulary).
 - jhin follows semver; the rules API is additive since its introduction.
